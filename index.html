@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobScan: is this job real or a scam?</title>
+<meta name="description" content="Paste a job link, a job description or a message. A trained model scores the risk and shows why.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='7'/%3E%3Cpath d='M7 12V7h5M22 7h5v5M27 22v5h-5M12 27H7v-5' fill='none' stroke='%2359d9a2' stroke-width='3'/%3E%3Cpath d='M7 17h20' stroke='%23e8304a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="top"></div>
+<main id="content">
+
+<div id="home">
+<div class="glow" id="glow"><section class="wrap hero">
+<h1>Is this job real or a scam?</h1>
+<p class="lead">Paste a link, a job description or a message you received. The model scores the risk and shows the exact words behind it.</p>
+<form class="box" id="form" novalidate>
+<div class="tabs" role="tablist" aria-label="What do you want to check?">
+<button type="button" role="tab" id="t-link" data-k="link" aria-controls="field" aria-selected="false"></button>
+<button type="button" role="tab" id="t-job" data-k="job" aria-controls="field" aria-selected="false"></button>
+<button type="button" role="tab" id="t-message" data-k="message" aria-controls="field" aria-selected="true"></button>
+</div>
+<div class="field" id="field" role="tabpanel"><label for="text"><span id="lab">Message</span><span class="soft" id="count" style="font-weight:400"></span></label>
+<textarea id="text" maxlength="30000" spellcheck="false"></textarea><input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2000" placeholder="https://" hidden aria-labelledby="lab"></div>
+<p class="err" id="err" role="alert" hidden></p>
+<div class="tools"><button class="link" type="button" id="paste">Paste</button><button class="link" type="button" id="badex">Try a scam example</button><button class="link" type="button" id="goodex">Try a real example</button><button class="link" type="button" id="clear" hidden>Clear</button></div>
+<button class="btn big" id="go" type="submit" disabled>Loading the models</button>
+</form>
+<p class="note">Your text stays on your device. The models run inside this page.</p>
+</section></div>
+<section class="wrap sec" id="recentsec" hidden><div class="sechead"><h2>Your recent checks</h2><button class="link" type="button" id="wipe">Delete all</button></div><div class="recent" id="recent"></div></section>
+<section class="wrap sec"><div class="sechead"><h2>What goes in, what comes out</h2><span class="soft">Press one to see the full report</span></div><div class="io" id="io"></div></section>
+<section class="band"><div class="wrap sec steps">
+<div><h3>Links</h3><p>The address is compared with patterns learned from 268,000 normal and phishing links.</p></div>
+<div><h3>Job posts</h3><p>The whole advert is read, then every sentence is checked alone, so one bad line cannot hide.</p></div>
+<div><h3>Messages</h3><p>Works for WhatsApp, SMS and email text, in English and in Roman Urdu.</p></div>
+<div><h3>Reasons</h3><p>You see which words raised the risk and what to do next.</p></div>
+</div></section>
+</div>
+<div id="report" hidden tabindex="-1" style="outline:0"></div>
+</main>
+<div id="foot"></div>
+<noscript><p style="padding:24px">JobScan runs its models in your browser, so please turn on JavaScript.</p></noscript>
+<script defer src="js/config.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/models/msg.js"></script>
+<script defer src="js/models/net.js"></script>
+<script defer src="js/models/job.js"></script>
+<script defer src="js/models/url.js"></script>
+<script defer src="js/models/sites.js"></script>
+<script defer src="js/engine.js"></script>
+<script defer src="js/check.js"></script>
+<script defer src="js/samples.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>

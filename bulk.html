@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobScan: check many at once</title>
+<meta name="description" content="Check a whole list of messages, links or job posts in one go.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='7'/%3E%3Cpath d='M7 12V7h5M22 7h5v5M27 22v5h-5M12 27H7v-5' fill='none' stroke='%2359d9a2' stroke-width='3'/%3E%3Cpath d='M7 17h20' stroke='%23e8304a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="top"></div>
+<main id="content">
+
+<div class="wrap pagehead"><h1>Check many at once</h1><p class="lead">Paste one message, link or job post per line, or open a CSV or text file. Nothing is uploaded.</p></div>
+<div class="wrap" style="padding-bottom:72px;display:grid;gap:30px">
+<div class="drop" id="drop"><label for="lines" style="font-weight:600">One item per line</label><textarea id="lines" spellcheck="false"></textarea>
+<div class="row"><button class="btn" id="run" disabled>Loading the models</button><label class="btn ghost" tabindex="0" id="filelab">Open a file<input class="vh" type="file" id="file" accept=".csv,.txt,.tsv" tabindex="-1"></label><button class="btn ghost" id="demo">Fill in an example</button></div>
+<p class="err" id="err" role="alert" hidden style="padding:0"></p></div>
+<div id="out" hidden><div class="sechead"><h2 id="sum" aria-live="polite"></h2><div class="row"><div class="seg" id="filter" role="group" aria-label="Show"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="scam" aria-pressed="false">Scams</button><button type="button" data-f="unsure" aria-pressed="false">Not sure</button><button type="button" data-f="ok" aria-pressed="false">Genuine</button></div><button class="btn ghost" id="csv" style="min-height:52px">Save as CSV</button></div></div>
+<div class="scroll"><table><thead><tr><th class="num">Risk</th><th>Result</th><th>Text</th><th>Main reason</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</div>
+</main>
+<div id="foot"></div>
+<noscript><p style="padding:24px">JobScan runs its models in your browser, so please turn on JavaScript.</p></noscript>
+<script defer src="js/config.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/models/msg.js"></script>
+<script defer src="js/models/net.js"></script>
+<script defer src="js/models/job.js"></script>
+<script defer src="js/models/url.js"></script>
+<script defer src="js/models/sites.js"></script>
+<script defer src="js/engine.js"></script>
+<script defer src="js/check.js"></script>
+<script defer src="js/bulk.js"></script>
+</body>
+</html>

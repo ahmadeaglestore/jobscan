@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobScan: how it works</title>
+<meta name="description" content="The data, the models, the test results and the limits.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='7'/%3E%3Cpath d='M7 12V7h5M22 7h5v5M27 22v5h-5M12 27H7v-5' fill='none' stroke='%2359d9a2' stroke-width='3'/%3E%3Cpath d='M7 17h20' stroke='%23e8304a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="top"></div>
+<main id="content">
+
+<div class="wrap pagehead"><h1>How JobScan decides</h1><p class="lead">Four models trained for this project. No outside AI service is used.</p></div>
+<section class="band"><div class="wrap sec steps" style="padding-block:44px"><div><h3>1. Read</h3><p>Money, phone numbers, links and emails become signs the model can count.</p></div><div><h3>2. Weigh</h3><p>Every word, word pair and piece of a word has a learned weight.</p></div><div><h3>3. Score</h3><p>The models vote. The result is a risk from 0 to 100%.</p></div><div><h3>4. Explain</h3><p>One word at a time is removed to see how much the score moves.</p></div></div></section>
+<section class="wrap sec"><div class="sechead"><h2>The four models</h2></div><div class="scroll"><table id="models"></table></div></section>
+<section class="wrap sec two" style="padding-top:0"><div><h2>Right and wrong answers</h2><p class="soft" style="margin:12px 0 18px" id="cmnote"></p><div class="seg" id="which" role="group" aria-label="Model"></div>
+<label style="display:block;margin-top:22px;font-weight:600" for="thr">Call it a scam above <span id="thrv">50</span>%</label><input type="range" id="thr" min="5" max="95" step="5" value="50"><p class="soft" id="cmtext" aria-live="polite"></p></div><div class="sq" id="cm"></div></section>
+<section class="band"><div class="wrap sec two"><div><h2>How the neural network learned</h2><p style="margin:14px 0 0;color:#cfdcd5">94,129 weights, seven rounds over the training messages. The line is the error: lower is better. Each round it sees the messages in a new order with some words hidden, so it cannot learn them by heart.</p></div><div class="chart" style="background:#04170f"><canvas id="loss" width="1100" height="520" role="img" aria-label="Training error falls in every round"></canvas></div></div></section>
+<section class="wrap sec two" id="train"><div><h2>Train a small model here</h2><p style="margin:14px 0 20px;color:#cfdcd5">Start from zero. This small model learns only from the example messages below, live in your browser. Then write a message and test it.</p>
+<label for="amount" style="font-weight:600">Training messages: <span id="amountv"></span></label><input type="range" id="amount" min="50" max="800" step="50" value="800">
+<div class="row" style="margin:10px 0 18px"><button class="btn" id="start">Train now</button><button class="btn ghost" id="reset">Start again</button></div>
+<label for="mini" style="font-weight:600">Test it</label><input id="mini" type="text" value="Pay the registration fee today and earn daily" style="width:100%;min-height:54px;background:var(--panel);border:1.5px solid var(--line2);border-radius:12px;padding:12px 16px;margin-top:6px"><p id="miniout" aria-live="polite" style="margin-top:12px;min-height:28px"></p></div>
+<div><div class="chart"><canvas id="live" width="1100" height="560" role="img" aria-label="Live training graph"></canvas></div><p id="livetext" class="soft" style="margin-top:12px;min-height:54px" aria-live="polite">Error in red, correct answers on unseen messages in green.</p><div id="learned"></div></div></section>
+<section class="band"><div class="wrap sec two"><div><h2>What it learned from</h2><div class="checks" id="data" style="margin-top:10px"></div></div><div><h2>What it cannot do</h2><ul style="margin:18px 0 0;padding-left:1.15em;display:grid;gap:12px;color:#e2ebe6" id="limits"></ul></div></div></section>
+</main>
+<div id="foot"></div>
+<noscript><p style="padding:24px">JobScan runs its models in your browser, so please turn on JavaScript.</p></noscript>
+<script defer src="js/config.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/metrics.js"></script>
+<script defer src="js/demo-data.js"></script>
+<script defer src="js/how.js"></script>
+</body>
+</html>
